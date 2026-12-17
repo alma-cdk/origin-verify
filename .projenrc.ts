@@ -24,6 +24,16 @@ const project = new AlmaCdkConstructLibrary({
 
   devDeps: ["aws-cdk-lib", "constructs", "@alma-cdk/construct-library"],
   bundledDeps: [],
+
+  // glob 7 has no fix for GHSA-c6wh-w8c3-cv3g. test-exclude 6 calls
+  // promisify(require("glob")), which fails on glob 9+, so it moves to 7
+  // (the version babel-plugin-istanbul 8 uses).
+  pnpmSettings: {
+    overrides: {
+      "test-exclude@<7.0.0": "^7.0.2",
+      "glob@<9.0.0": "^14.0.6",
+    },
+  },
 });
 
 project.addPackageIgnore("/examples/");
